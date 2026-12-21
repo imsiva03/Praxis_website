@@ -1,0 +1,63 @@
+/* Contemporary Royal Luxury Design System — Praxis Holidays */
+:root {
+  /* Required Brand Palette */
+  --navy: #142536;
+  --navy-deep: #0c1824;
+  --navy-elevated: #1b3146;
+  --gold: #c6a46a;
+  --gold-soft: #d8be90;
+  --bronze-ink: #6e5324; /* WCAG AA accessible champagne-bronze text on ivory/beige */
+  --ivory: #f8f6f0;
+  --beige: #eae4d9;
+  --beige-deep: #ddd5c6;
+  --charcoal: #252525;
+  --charcoal-muted: #52504c;
+  --white: #ffffff;
+
+  /* Semantic Aliases */
+  --surface-page: var(--ivory);
+  --surface-alt: var(--beige);
+  --surface-card: var(--white);
+  --surface-dark: var(--navy);
+  --ink-primary: var(--charcoal);
+  --ink-heading: var(--navy);
+  --ink-muted: var(--charcoal-muted);
+  --ink-on-dark: var(--white);
+  --ink-on-dark-muted: rgba(248, 246, 240, 0.78);
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-luxury: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-moralana: 'Moralana', 'Cormorant Garamond', 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  --font-display-luxury: 'Runiga', 'Bodoni Moda', 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1360px;
+  --container-narrow: 1120px;
+  --gutter: clamp(1.125rem, 3.2vw, 3.5rem);
+  --section-py: clamp(4.5rem, 7vw, 7.5rem);
+
+  /* Radii & Borders */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --border-ivory: 1px solid rgba(20, 37, 54, 0.12);
+  --border-beige: 1px solid rgba(20, 37, 54, 0.16);
+  --border-dark: 1px solid rgba(255, 255, 255, 0.14);
+  --border-gold-subtle: 1px solid rgba(198, 164, 106, 0.42);
+
+  /* Elevation */
+  --shadow-card: 0 18px 44px -18px rgba(20, 37, 54, 0.14);
+  --shadow-float: 0 28px 60px -16px rgba(12, 24, 36, 0.42);
+  --shadow-pill: 0 12px 32px rgba(12, 24, 36, 0.22);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 220ms;
+  --dur-med: 420ms;
+  --dur-slow: 720ms;
+}
