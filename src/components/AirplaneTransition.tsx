@@ -8,6 +8,7 @@ const INTERACTIVE_SELECTOR =
 type FlightMode = 'intro' | 'click';
 
 type FlightLaunchDetail = {
+  
   angleDeg: number;
   mode: FlightMode;
 };
