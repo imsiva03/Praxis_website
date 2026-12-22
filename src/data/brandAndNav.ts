@@ -308,6 +308,7 @@ export interface HeroFloatingSlide {
   linkedCopy: string;
   targetSectionId: string;
   backdropImage: string;
+  videoUrl?: string;
   cardImage: string;
   imageAlt: string;
   initialOffset: { x: number; y: number; rotate: number };
@@ -789,9 +790,9 @@ export const FINAL_ENQUIRY_CONTENT = {
     'Get expert planning advice and new trip ideas from Praxis Holidays.',
   ctaLabel: 'Plan Your Journey',
   backgroundImage:
-    'https://praxisholidays.com/wp-content/uploads/2022/01/unsplash_k49_RJWLePw.png',
+    'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=2400&q=90',
   fallbackImage: FALLBACK_MEDIA.beaches,
-  imageAlt: 'Tranquil sunset over an overwater coastal pavilion curated by Praxis Holidays',
+  imageAlt: 'High-resolution twilight view of the Sydney Opera House and harbour',
 };
 
 export const FOOTER_TOP_DESTINATIONS = [

@@ -387,11 +387,12 @@ dialog.mobile-drawer {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-.hero-backdrop-slide img {
+.hero-backdrop-slide img,
+.hero-backdrop-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(1.08) saturate(1.1);
+  filter: brightness(1.06) saturate(1.1);
   will-change: transform;
 }
 
@@ -1443,11 +1444,127 @@ dialog.mobile-drawer {
   margin-top: 0.85rem;
 }
 
-/* 10-Package Grid mode & Universal Tour Card */
-.featured-grid-10 {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
-  gap: 1.5rem;
+/* Single-Row Right-to-Left Auto-Looping + Swipeable Packages Carousel */
+.packages-marquee-shell {
+  width: 100%;
+}
+
+.packages-marquee-nav {
+  width: min(var(--container-max), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.packages-marquee-hint {
+  font-size: 0.78rem;
+  color: rgba(248, 246, 240, 0.65);
+}
+
+.packages-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(198, 164, 106, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ivory);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.packages-nav-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy-deep);
+}
+
+.packages-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  touch-action: pan-y;
+  padding-block: 0.5rem 1.25rem;
+  padding-inline: var(--gutter);
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+}
+
+.packages-marquee-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.packages-marquee-viewport--dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.packages-marquee-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.35rem;
+  width: max-content;
+}
+
+.packages-marquee-item {
+  flex: 0 0 320px;
+  display: flex;
+}
+
+.packages-marquee-item .tour-card {
+  width: 100%;
+}
+
+.packages-marquee-item .tour-card__body {
+  padding: 1rem 1.15rem;
+  gap: 0.4rem;
+}
+
+.packages-marquee-item .tour-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.56em;
+}
+
+.packages-marquee-item .tour-card__dest span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
+
+.packages-marquee-item .tour-card__footer {
+  margin-top: 0.35rem;
+  padding-top: 0.75rem;
+}
+
+.packages-marquee-item .tour-card__footer strong {
+  white-space: nowrap;
+  font-size: 1.04rem !important;
 }
 
 .tour-card {
@@ -2407,7 +2524,12 @@ dialog.mobile-drawer {
 .final-enquiry-scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(12, 24, 36, 0.5) 0%, rgba(12, 24, 36, 0.25) 100%);
+  background: radial-gradient(
+    ellipse 68% 64% at 50% 50%,
+    rgba(10, 20, 32, 0.72) 0%,
+    rgba(10, 20, 32, 0.42) 56%,
+    rgba(10, 20, 32, 0.22) 100%
+  );
 }
 
 .final-enquiry-content {
@@ -2416,6 +2538,32 @@ dialog.mobile-drawer {
   width: min(760px, calc(100% - 2 * var(--gutter)));
   padding-block: 5rem;
   margin-inline: auto;
+}
+
+.final-enquiry-content .eyebrow {
+  color: #fce8b2 !important;
+  text-shadow: 0 2px 12px rgba(8, 16, 24, 0.95);
+}
+
+#final-enquiry-heading {
+  filter:
+    drop-shadow(0 2px 8px rgba(8, 16, 24, 0.95))
+    drop-shadow(0 8px 26px rgba(8, 16, 24, 0.85));
+}
+
+.final-enquiry-content p {
+  font-weight: 500;
+  text-shadow:
+    0 2px 10px rgba(8, 16, 24, 0.96),
+    0 4px 20px rgba(8, 16, 24, 0.85);
+}
+
+.final-enquiry-content p:first-of-type {
+  color: #ffffff !important;
+}
+
+.final-enquiry-content p:last-of-type {
+  color: #fce8b2 !important;
 }
 
 /* ==========================================================================

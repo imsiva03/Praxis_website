@@ -1,5 +1,11 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, Clock, MapPin } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  MapPin,
+} from 'lucide-react';
 import {
   FEATURED_HOLIDAY_PACKAGES,
   TourPackageItem,
@@ -18,6 +24,92 @@ export const ExclusivePackages: React.FC<ExclusivePackagesProps> = ({
 }) => {
   const [viewMode, setViewMode] = useState<'stack' | 'grid'>('grid');
   const [activeCardIdx, setActiveCardIdx] = useState(0);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const dragStateRef = useRef<{ active: boolean; startX: number; startScroll: number }>({
+    active: false,
+    startX: 0,
+    startScroll: 0,
+  });
+  const loopPackages = [...FEATURED_HOLIDAY_PACKAGES, ...FEATURED_HOLIDAY_PACKAGES];
+
+  useEffect(() => {
+    if (viewMode !== 'grid') return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || hoverPaused || isDragging) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min(48, now - lastTime);
+      lastTime = now;
+      const el = viewportRef.current;
+      if (el) {
+        const half = el.scrollWidth / 2;
+        if (half > 0) {
+          el.scrollLeft += dt * 0.055;
+          if (el.scrollLeft >= half) {
+            el.scrollLeft -= half;
+          }
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [viewMode, hoverPaused, isDragging]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    const el = viewportRef.current;
+    if (!el) return;
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      startScroll: el.scrollLeft,
+    };
+    setIsDragging(true);
+    el.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStateRef.current.active) return;
+    const el = viewportRef.current;
+    if (!el) return;
+    const dx = e.clientX - dragStateRef.current.startX;
+    let nextScroll = dragStateRef.current.startScroll - dx;
+    const half = el.scrollWidth / 2;
+    if (half > 0) {
+      if (nextScroll < 0) nextScroll += half;
+      if (nextScroll >= half) nextScroll -= half;
+    }
+    el.scrollLeft = nextScroll;
+  };
+
+  const handlePointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStateRef.current.active) return;
+    dragStateRef.current.active = false;
+    setIsDragging(false);
+    const el = viewportRef.current;
+    if (el && el.hasPointerCapture(e.pointerId)) {
+      el.releasePointerCapture(e.pointerId);
+    }
+  };
+
+  const stepPackages = (direction: -1 | 1) => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const half = el.scrollWidth / 2;
+    if (direction < 0 && el.scrollLeft < 340 && half > 0) {
+      el.scrollLeft += half;
+    } else if (direction > 0 && half > 0 && el.scrollLeft + 340 >= half) {
+      el.scrollLeft -= half;
+    }
+    el.scrollBy({ left: direction * 336, behavior: 'smooth' });
+  };
 
   const scrollToStackedCard = (index: number, id: string) => {
     setActiveCardIdx(index);
@@ -195,10 +287,59 @@ export const ExclusivePackages: React.FC<ExclusivePackagesProps> = ({
             </div>
           </div>
         ) : (
-          <div className="featured-grid-10">
-            {FEATURED_HOLIDAY_PACKAGES.map((pkg) => (
-              <TourCard key={pkg.id} tour={pkg} onInspect={onInspectTour} />
-            ))}
+          <div
+            className="packages-marquee-shell"
+            onMouseEnter={() => setHoverPaused(true)}
+            onMouseLeave={() => setHoverPaused(false)}
+          >
+            <div className="packages-marquee-nav">
+              <span className="packages-marquee-hint">
+                Drag or swipe to browse • Hover to pause
+              </span>
+              <div style={{ display: 'inline-flex', gap: '0.5rem' }}>
+                <button
+                  type="button"
+                  className="packages-nav-btn"
+                  aria-label="Scroll packages left"
+                  onClick={() => stepPackages(-1)}
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="packages-nav-btn"
+                  aria-label="Scroll packages right"
+                  onClick={() => stepPackages(1)}
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            </div>
+
+            <div
+              ref={viewportRef}
+              className={`packages-marquee-viewport ${
+                isDragging ? 'packages-marquee-viewport--dragging' : ''
+              }`}
+              aria-label="Exclusive holiday packages single-row carousel"
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerEnd}
+              onPointerCancel={handlePointerEnd}
+            >
+              <div className="packages-marquee-track" role="list">
+                {loopPackages.map((pkg, idx) => (
+                  <div
+                    key={`${pkg.id}-${idx}`}
+                    className="packages-marquee-item"
+                    role="listitem"
+                    aria-hidden={idx >= FEATURED_HOLIDAY_PACKAGES.length}
+                  >
+                    <TourCard tour={pkg} onInspect={onInspectTour} />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         )}
       </div>

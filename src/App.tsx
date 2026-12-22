@@ -64,6 +64,11 @@ export function App() {
       <main id="main-content">
         <HeroSection onPlanJourney={() => openPlanner('planner', null)} />
 
+        <TopDestinations
+          onSelectDestination={handleSelectDestination}
+          onSelectExperience={() => setSearchOpen(true)}
+        />
+
         <BrandIntroduction onPlanJourney={() => openPlanner('planner', null)} />
 
         <WhyChooseUs />
@@ -71,11 +76,6 @@ export function App() {
         <ExclusivePackages
           onInspectTour={(tour) => setInspectedTour(tour)}
           onEnquireTour={(tour) => openPlanner('planner', tour)}
-        />
-
-        <TopDestinations
-          onSelectDestination={handleSelectDestination}
-          onSelectExperience={() => setSearchOpen(true)}
         />
 
         <WhenWhereExplorer
