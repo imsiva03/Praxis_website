@@ -19,7 +19,6 @@ interface IntroGalleryPlace {
   title: string;
   location: string;
   tag: string;
-  id: string;
   image: string;
   fallback: string;
 }
