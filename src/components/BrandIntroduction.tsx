@@ -19,7 +19,7 @@ interface IntroGalleryPlace {
   title: string;
   location: string;
   tag: string;
-  image: string;
+  image: stringss
   fallback: string;
 }
 
