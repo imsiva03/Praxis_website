@@ -16,6 +16,7 @@ interface BrandIntroductionProps {
 
 interface IntroGalleryPlace {
   id: string;
+  
   title: string;
   location: string;
   tag: string;
